@@ -1,0 +1,16 @@
+{
+  "template": "{{ client_ip }} - {{ user_id }} [{{ timestamp }}] \"{{ method }} {{ path }} HTTP/1.1\" {{ status_code }} {{ bytes_sent }} \"{{ referer }}\" \"{{ user_agent }}\"",
+  "fields": {
+    "client_ip": { "type": "ipv4" },
+    "user_id": { "type": "user_name" },
+    "timestamp": { "type": "iso8601" },
+    "method": { "type": "http_method" },
+    "path": { "type": "uri_path" },
+    "status_code": { "type": "status_code" },
+    "bytes_sent": { "type": "random_int", "min": 200, "max": 5000 },
+    "referer": { "type": "url" },
+    "user_agent": { "type": "user_agent" }
+  },
+  "event_type": "LOG_ENTRY",
+  "product_event_type": "APACHE_ACCESS"
+}
